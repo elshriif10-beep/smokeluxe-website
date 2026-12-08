@@ -1,0 +1,1 @@
+Technical revision: added bilingual information pages, shared navigation, session age confirmation, reduced motion and mobile CSS, gallery, sitemap. Existing homepage and review backend retained. Full homepage translation, catalog changes, order changes, and legal privacy approval not completed. Device and live deployment testing required.
