@@ -1103,28 +1103,47 @@ html,body{overflow-x:clip;scroll-behavior:auto} .fade-in{opacity:1!important;tra
 <p style="color: var(--muted); margin-bottom: 25px; font-weight: 300;">Select your preferred service.</p>
 </div>
 <form id="bookingForm" style="display:flex; flex-direction:column; gap:18px; max-width:520px; margin:0 auto;">
-<form id="bookingForm">
 
-<div class="form-group">
-  <label class="booking-label" for="serviceType">
-    Service Type
-  </label>
+  <div class="form-group">
+    <label class="booking-label" for="serviceType">Service Type</label>
+    <select class="form-control" id="serviceType" required>
+      <option value="">Select service type</option>
+      <option value="120" data-name="Standard Flavors Delivery (2 Heads)">Standard Flavors Delivery (2 Heads) — AED 120</option>
+      <option value="150" data-name="Signature Flavors Delivery (2 Heads)">Signature Flavors Delivery (2 Heads) — AED 150</option>
+      <option value="250" data-name="Shisha Service (Unlimited)">Shisha Service (Unlimited) — AED 250</option>
+      <option value="200" data-name="Dedicated Shisha Attendant (4–6 Hours)">Dedicated Shisha Attendant (4–6 Hours) — AED 200</option>
+    </select>
+  </div>
 
-  <select class="form-control" id="serviceType">
-    <option value="">Select service type</option>
-    <option value="delivery">Home Delivery</option>
-    <option value="event">Event Service</option>
-  </select>
-</div>
-<div class="form-group"><label class="booking-label">Flavors (choose more than one)</label><div class="flavor-picker"><button aria-controls="flavorPanel" aria-expanded="false" class="form-control flavor-toggle" id="flavorToggle" type="button">Select flavor(s) <span aria-hidden="true">▾</span></button><div class="flavor-panel" hidden="" id="flavorPanel"><input aria-label="Search flavors" class="form-control" id="flavorSearch" placeholder="Search flavors" type="search"/><div class="flavor-options" id="flavorOptions"></div></div><div aria-live="polite" class="selected-flavors" id="selectedFlavors">No flavors selected</div></div></div>
-<div class="grid-2" style="gap:20px"><div class="form-group"><label class="booking-label" for="setups">Number of setups</label><input class="form-control" id="setups" inputmode="numeric" min="1" placeholder="Any quantity" required="" step="1" type="number"/></div></div>
-<p class="booking-error" hidden="" id="bookingError" role="alert"></p><a class="btn btn-solid-gold"
-   style="margin-top:10px;text-align:center;"
-   href="https://wa.me/971561939343"
-   target="_blank"
-   rel="noopener noreferrer">
-   Contact Us on WhatsApp
-</a></form>
+  <div class="form-group">
+    <label class="booking-label">Flavors (choose more than one)</label>
+    <div class="flavor-picker">
+      <button aria-controls="flavorPanel" aria-expanded="false" class="form-control flavor-toggle" id="flavorToggle" type="button">Select flavor(s) <span aria-hidden="true">▾</span></button>
+      <div class="flavor-panel" hidden id="flavorPanel">
+        <input aria-label="Search flavors" class="form-control" id="flavorSearch" placeholder="Search flavors" type="search"/>
+        <div class="flavor-options" id="flavorOptions"></div>
+      </div>
+      <div aria-live="polite" class="selected-flavors" id="selectedFlavors">No flavors selected</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="gap:20px">
+    <div class="form-group">
+      <label class="booking-label" for="setups">Number of setups</label>
+      <input class="form-control" id="setups" inputmode="numeric" min="1" value="1" required step="1" type="number"/>
+    </div>
+  </div>
+
+  <!-- السعر والإجمالي -->
+  <div class="form-group" style="text-align:left; line-height:2;">
+    <p>Price per setup: <strong id="priceValue">0</strong> AED</p>
+    <p style="color:#e8d191; font-size:1.1rem;">Total: <strong id="totalValue">0</strong> AED</p>
+  </div>
+
+  <p class="booking-error" hidden id="bookingError" role="alert"></p>
+
+  <button class="btn btn-solid-gold" type="submit" style="margin-top:10px;">Review &amp; Send via WhatsApp</button>
+</form>
 </div>
 </div>
 </section>
@@ -1247,7 +1266,24 @@ html,body{overflow-x:clip;scroll-behavior:auto} .fade-in{opacity:1!important;tra
   function updateSelected(){byId('selectedFlavors').textContent=selected.size?Array.from(selected).join(' • '):'No flavors selected';byId('flavorToggle').firstChild.textContent=selected.size?`${selected.size} flavor(s) selected `:'Select flavor(s) ';document.querySelectorAll('#menu .flavor-choose').forEach(btn=>{const name=btn.closest('.flavor-item')?.querySelector('span')?.textContent.trim();const active=selected.has(name);btn.setAttribute('aria-pressed',String(active));btn.textContent=active?'Selected':'Choose';});}
   byId('flavorToggle').addEventListener('click',()=>{const panel=byId('flavorPanel');panel.hidden=!panel.hidden;byId('flavorToggle').setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)byId('flavorSearch').focus();});
   byId('flavorSearch').addEventListener('input',e=>renderFlavors(e.target.value));renderFlavors();
-  const error=byId('bookingError'), backdrop=byId('reviewBackdrop');let lastFocus=null;
+    // ===== حساب السعر والإجمالي =====
+  const serviceSelect = byId('serviceType');
+  const setupsInput = byId('setups');
+
+  function getPrice() {
+    return Number(serviceSelect.value) || 0;
+  }
+
+  function calculateTotal() {
+    const price = getPrice();
+    const qty = Math.max(0, parseInt(setupsInput.value, 10) || 0);
+    byId('priceValue').textContent = price;
+    byId('totalValue').textContent = price * qty;
+  }
+
+  serviceSelect.addEventListener('change', calculateTotal);
+  setupsInput.addEventListener('input', calculateTotal);
+  calculateTotal(); const error=byId('bookingError'), backdrop=byId('reviewBackdrop');let lastFocus=null;
   function showError(msg){error.textContent=msg;error.hidden=false;error.scrollIntoView({block:'nearest',behavior:'auto'});}
   function closeReview(){backdrop.hidden=true;document.documentElement.classList.remove('review-open');lastFocus?.focus();}
   byId('reviewEdit').addEventListener('click',closeReview);
@@ -1261,7 +1297,15 @@ html,body{overflow-x:clip;scroll-behavior:auto} .fade-in{opacity:1!important;tra
     if(!selected.size){showError('Please select at least one flavor.');byId('flavorPanel').hidden=false;byId('flavorToggle').setAttribute('aria-expanded','true');return;}
     const quantity=Number(byId('setups').value);
     if(!Number.isSafeInteger(quantity)||quantity<1){showError('Enter a valid whole number of setups.');return;}
-    const fields=[['Flavors',Array.from(selected).join(', ')],['Setups',String(quantity)]];
+    const price = getPrice();
+const serviceName = serviceSelect.selectedOptions[0].dataset.name;
+const fields = [
+  ['Service', serviceName],
+  ['Flavors', Array.from(selected).join(', ')],
+  ['Setups', String(quantity)],
+  ['Price per setup', price + ' AED'],
+  ['Total', (price * quantity) + ' AED']
+];
 
     const message='*New SMOKELUXE Booking Request*\n\n'+fields.map(([k,v])=>`*${k}:* ${v}`).join('\n');
     const review=byId('reviewDetails');review.replaceChildren();fields.forEach(([k,v])=>{const line=document.createElement('div');const strong=document.createElement('strong');strong.textContent=k+': ';line.append(strong,document.createTextNode(v));review.appendChild(line);});
