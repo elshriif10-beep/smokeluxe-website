@@ -1065,7 +1065,7 @@ html,body{overflow-x:clip;scroll-behavior:auto} .fade-in{opacity:1!important;tra
 <h2 class="section-title">Quick Booking</h2>
 <p style="color: var(--muted); margin-bottom: 25px; font-weight: 300;">Select your preferred service.</p>
 </div>
-<form id="bookingForm"><div class="grid-2" style="gap:20px"><div class="form-group"><label class="booking-label" for="name">Full name</label><input autocomplete="name" class="form-control" id="name" maxlength="100" placeholder="Full Name" required="" type="text"/></div><div class="form-group"><label class="booking-label" for="phone">Phone number</label><input autocomplete="tel" class="form-control" id="phone" inputmode="tel" maxlength="25" placeholder="Phone Number" required="" type="tel"/></div></div>
+<form id="bookingForm">
 
 
 <div class="form-group"><label class="booking-label">Flavors (choose more than one)</label><div class="flavor-picker"><button aria-controls="flavorPanel" aria-expanded="false" class="form-control flavor-toggle" id="flavorToggle" type="button">Select flavor(s) <span aria-hidden="true">▾</span></button><div class="flavor-panel" hidden="" id="flavorPanel"><input aria-label="Search flavors" class="form-control" id="flavorSearch" placeholder="Search flavors" type="search"/><div class="flavor-options" id="flavorOptions"></div></div><div aria-live="polite" class="selected-flavors" id="selectedFlavors">No flavors selected</div></div></div>
@@ -1207,7 +1207,7 @@ html,body{overflow-x:clip;scroll-behavior:auto} .fade-in{opacity:1!important;tra
     if(!selected.size){showError('Please select at least one flavor.');byId('flavorPanel').hidden=false;byId('flavorToggle').setAttribute('aria-expanded','true');return;}
     const quantity=Number(byId('setups').value);
     if(!Number.isSafeInteger(quantity)||quantity<1){showError('Enter a valid whole number of setups.');return;}
-    const fields=[['Name',byId('name').value.trim()],['Phone',byId('phone').value.trim()],['Flavors',Array.from(selected).join(', ')],['Setups',String(quantity)]];
+    const fields=[['Flavors',Array.from(selected).join(', ')],['Setups',String(quantity)]];
 
     const message='*New SMOKELUXE Booking Request*\n\n'+fields.map(([k,v])=>`*${k}:* ${v}`).join('\n');
     const review=byId('reviewDetails');review.replaceChildren();fields.forEach(([k,v])=>{const line=document.createElement('div');const strong=document.createElement('strong');strong.textContent=k+': ';line.append(strong,document.createTextNode(v));review.appendChild(line);});
