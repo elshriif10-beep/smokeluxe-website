@@ -1070,7 +1070,6 @@ html,body{overflow-x:clip;scroll-behavior:auto} .fade-in{opacity:1!important;tra
 <div class="form-group"><label class="booking-label" for="address">Building / street / additional location</label><input class="form-control" id="address" maxlength="180" placeholder="Building, street or location details" required="" type="text"/></div>
 <div class="form-group"><label class="booking-label">Flavors (choose more than one)</label><div class="flavor-picker"><button aria-controls="flavorPanel" aria-expanded="false" class="form-control flavor-toggle" id="flavorToggle" type="button">Select flavor(s) <span aria-hidden="true">▾</span></button><div class="flavor-panel" hidden="" id="flavorPanel"><input aria-label="Search flavors" class="form-control" id="flavorSearch" placeholder="Search flavors" type="search"/><div class="flavor-options" id="flavorOptions"></div></div><div aria-live="polite" class="selected-flavors" id="selectedFlavors">No flavors selected</div></div></div>
 <div class="grid-2" style="gap:20px"><div class="form-group"><label class="booking-label" for="time">Preferred time</label><input class="form-control" id="time" required="" style="color-scheme:dark" type="time"/></div><div class="form-group"><label class="booking-label" for="setups">Number of setups</label><input class="form-control" id="setups" inputmode="numeric" min="1" placeholder="Any quantity" required="" step="1" type="number"/></div></div>
-<div class="form-group"><label class="booking-label" for="requests">Special requests (optional)</label><input class="form-control" id="requests" maxlength="400" placeholder="Mixes, event details, etc." type="text"/></div>
 <p class="booking-error" hidden="" id="bookingError" role="alert"></p><button class="btn btn-solid-gold" style="margin-top:10px" type="submit">Review request</button></form>
 </div>
 </div>
@@ -1209,7 +1208,7 @@ html,body{overflow-x:clip;scroll-behavior:auto} .fade-in{opacity:1!important;tra
     const quantity=Number(byId('setups').value);
     if(!Number.isSafeInteger(quantity)||quantity<1){showError('Enter a valid whole number of setups.');return;}
     const fields=[['Name',byId('name').value.trim()],['Phone',byId('phone').value.trim()],['Dubai area',areaSelect.value],['Address',byId('address').value.trim()],['Flavors',Array.from(selected).join(', ')],['Preferred time',byId('time').value],['Setups',String(quantity)]];
-    if(byId('requests').value.trim())fields.push(['Special requests',byId('requests').value.trim()]);
+
     const message='*New SMOKELUXE Booking Request*\n\n'+fields.map(([k,v])=>`*${k}:* ${v}`).join('\n');
     const review=byId('reviewDetails');review.replaceChildren();fields.forEach(([k,v])=>{const line=document.createElement('div');const strong=document.createElement('strong');strong.textContent=k+': ';line.append(strong,document.createTextNode(v));review.appendChild(line);});
     byId('reviewSend').href='https://wa.me/971561939343?text='+encodeURIComponent(message);
