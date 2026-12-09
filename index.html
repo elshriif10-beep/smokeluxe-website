@@ -708,6 +708,44 @@ html,body{overflow-x:clip;scroll-behavior:auto} .fade-in{opacity:1!important;tra
     border-radius: 14px;
 }
 </style> 
+<style>
+.pricing-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.pricing-table th,
+.pricing-table td {
+    padding: 16px 10px;
+    border-bottom: 1px solid #655638;
+    text-align: start;
+}
+
+.pricing-table th {
+    color: #e8d191;
+}
+
+.pricing-table td:last-child {
+    color: #e8d191;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#why-us .glass-card {
+    border-radius: 16px;
+}
+
+@media (max-width: 768px) {
+    .pricing-table {
+        font-size: 14px;
+    }
+    #why-us .grid-2 {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+</style>
 </head>
 <body>
 <div class="scroll-progress" id="scrollProgress"></div>
