@@ -1066,7 +1066,7 @@ html,body{overflow-x:clip;scroll-behavior:auto} .fade-in{opacity:1!important;tra
 <p style="color: var(--muted); margin-bottom: 25px; font-weight: 300;">Select your preferred service.</p>
 </div>
 <form id="bookingForm"><div class="grid-2" style="gap:20px"><div class="form-group"><label class="booking-label" for="name">Full name</label><input autocomplete="name" class="form-control" id="name" maxlength="100" placeholder="Full Name" required="" type="text"/></div><div class="form-group"><label class="booking-label" for="phone">Phone number</label><input autocomplete="tel" class="form-control" id="phone" inputmode="tel" maxlength="25" placeholder="Phone Number" required="" type="tel"/></div></div>
-<div class="form-group"><label class="booking-label" for="location">Dubai area</label><select class="form-control" id="location" required=""><option value="">Select your area in Dubai</option></select></div>
+
 
 <div class="form-group"><label class="booking-label">Flavors (choose more than one)</label><div class="flavor-picker"><button aria-controls="flavorPanel" aria-expanded="false" class="form-control flavor-toggle" id="flavorToggle" type="button">Select flavor(s) <span aria-hidden="true">▾</span></button><div class="flavor-panel" hidden="" id="flavorPanel"><input aria-label="Search flavors" class="form-control" id="flavorSearch" placeholder="Search flavors" type="search"/><div class="flavor-options" id="flavorOptions"></div></div><div aria-live="polite" class="selected-flavors" id="selectedFlavors">No flavors selected</div></div></div>
 <div class="grid-2" style="gap:20px"><div class="form-group"><label class="booking-label" for="setups">Number of setups</label><input class="form-control" id="setups" inputmode="numeric" min="1" placeholder="Any quantity" required="" step="1" type="number"/></div></div>
@@ -1149,9 +1149,9 @@ html,body{overflow-x:clip;scroll-behavior:auto} .fade-in{opacity:1!important;tra
   'use strict';
   const byId = id => document.getElementById(id);
   const form = byId('bookingForm');
-  const areaSelect = byId('location');
-  const areas = `Al Barari|Al Barsha 1|Al Barsha 2|Al Barsha 3|Al Barsha South|Al Furjan|Al Garhoud|Al Jaddaf|Al Jafiliya|Al Karama|Al Khawaneej|Al Mizhar|Al Nahda|Al Qusais|Al Quoz|Al Rashidiya|Al Safa|Al Satwa|Al Sufouh|Al Twar|Al Warqa|Al Wasl|Arabian Ranches|Arabian Ranches 2|Arabian Ranches 3|Arjan|Barsha Heights (TECOM)|Bluewaters Island|Business Bay|City Walk|Damac Hills|Damac Hills 2|Deira|Discovery Gardens|Downtown Dubai|Dubai Creek Harbour|Dubai Design District (d3)|Dubai Festival City|Dubai Hills Estate|Dubai Industrial City|Dubai International City|Dubai Investment Park (DIP)|Dubai Marina|Dubai Production City (IMPZ)|Dubai Silicon Oasis|Dubai South|Dubai Sports City|Dubai Studio City|Dubai World Central|Dubailand|Emirates Hills|Expo City Dubai|Falcon City of Wonders|Green Community|Jebel Ali|Jumeirah 1|Jumeirah 2|Jumeirah 3|Jumeirah Beach Residence (JBR)|Jumeirah Golf Estates|Jumeirah Islands|Jumeirah Lake Towers (JLT)|Jumeirah Park|Jumeirah Village Circle (JVC)|Jumeirah Village Triangle (JVT)|Liwan|Majan|Meydan|Mirdif|Motor City|Mudon|Muhaisnah|Nad Al Hamar|Nad Al Sheba|Oud Metha|Palm Jebel Ali|Palm Jumeirah|Port Saeed|Ras Al Khor|Remraam|Serena|Sobha Hartland|The Gardens|The Greens|The Lakes|The Meadows|The Springs|The Sustainable City|The Views|Tilal Al Ghaf|Town Square|Trade Centre|Umm Al Sheif|Umm Suqeim|Warsan|World Trade Centre Residence|Za'abeel|Other area in Dubai`.split('|');
-  areas.forEach(area => {const opt=document.createElement('option');opt.value=area;opt.textContent=area;areaSelect.appendChild(opt);});
+  
+  
+  
   const selected = new Set();
   const flavorOptions = byId('flavorOptions');
   const groups = Array.from(document.querySelectorAll('#menu .menu-category')).map(category => ({
@@ -1207,7 +1207,7 @@ html,body{overflow-x:clip;scroll-behavior:auto} .fade-in{opacity:1!important;tra
     if(!selected.size){showError('Please select at least one flavor.');byId('flavorPanel').hidden=false;byId('flavorToggle').setAttribute('aria-expanded','true');return;}
     const quantity=Number(byId('setups').value);
     if(!Number.isSafeInteger(quantity)||quantity<1){showError('Enter a valid whole number of setups.');return;}
-    const fields=[['Name',byId('name').value.trim()],['Phone',byId('phone').value.trim()],['Dubai area',areaSelect.value],['Flavors',Array.from(selected).join(', ')],['Setups',String(quantity)]];
+    const fields=[['Name',byId('name').value.trim()],['Phone',byId('phone').value.trim()],['Flavors',Array.from(selected).join(', ')],['Setups',String(quantity)]];
 
     const message='*New SMOKELUXE Booking Request*\n\n'+fields.map(([k,v])=>`*${k}:* ${v}`).join('\n');
     const review=byId('reviewDetails');review.replaceChildren();fields.forEach(([k,v])=>{const line=document.createElement('div');const strong=document.createElement('strong');strong.textContent=k+': ';line.append(strong,document.createTextNode(v));review.appendChild(line);});
