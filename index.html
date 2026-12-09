@@ -1189,5 +1189,11 @@ fetch('/.netlify/functions/reviews-public',{cache:'no-store'}).then(r=>{if(!r.ok
 </script>
 <script>
 (function(){const videos=[...document.querySelectorAll('video.video-bg')];const mobile=matchMedia('(max-width: 900px), (pointer: coarse)').matches;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;function sync(v,visible){if(visible&&!document.hidden&&!reduced&&(!mobile||v===videos[0])){v.play().catch(()=>{});}else{v.pause();}}const visible=new Map();if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{visible.set(e.target,e.isIntersecting);sync(e.target,e.isIntersecting);}),{threshold:0.15});videos.forEach(v=>observer.observe(v));}document.addEventListener('visibilitychange',()=>videos.forEach(v=>sync(v,visible.get(v))));window.addEventListener('pageshow',()=>{const modal=document.getElementById('reviewBackdrop');if(modal&&modal.hidden)document.documentElement.classList.remove('review-open');});})();
-</script><div aria-label="Age confirmation" aria-modal="true" class="sl-age" id="sl-age" role="dialog"><h2>SMOKELUXE</h2><p>Are you 21 or older? / هل عمرك ٢١ سنة أو أكثر؟</p><div><button id="sl-yes">Yes / نعم</button><button id="sl-no">No / لا</button></div></div><script defer="" src="/site-refinement.js"></script></body>
+</script><div aria-label="Age confirmation" aria-modal="true" class="sl-age" id="sl-age" role="dialog"><h2>SMOKELUXE</h2><p>Are you 21 or older? / هل عمرك ٢١ سنة أو أكثر؟</p><div><button id="sl-yes">Yes / نعم</button><button id="sl-no">No / لا</button></div></div><script defer="" src="/site-refinement.js"></script>
+<script>
+if (window.lucide) {
+    lucide.createIcons();
+}
+</script>
+</body>
 </html>
